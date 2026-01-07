@@ -1,0 +1,17 @@
+import 'package:flutter/material.dart';
+import '../models/product.dart';
+
+class WishlistProvider extends ChangeNotifier {
+  final List<Product> _wishlist = [];
+
+  List<Product> get wishlist => _wishlist;
+
+  void toggleWishlist(Product product) {
+    if (_wishlist.contains(product)) {
+      _wishlist.remove(product);
+    } else {
+      _wishlist.add(product);
+    }
+    notifyListeners();
+  }
+}
